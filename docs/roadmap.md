@@ -69,14 +69,16 @@
 
 两项评估安排在阶段 2 收尾后、阶段 3 推进间隙插入，不作为迁移或引入协作技能的前置条件。建议先审阅 `frontend-design`，再评估 `precision-frontend-engineering`，便于依据前者的职责边界判断后者的独立价值。
 
-- [ ] `frontend-design` 整体审阅：已长期稳定使用，但制作较早，维护者认为可能需要更新、纠错与优化。审阅入口、元数据和全部 references，核查时效性、准确性、指令一致性、资源组织及与其他技能的重叠，输出有依据的问题清单和维护优先级，不预设已存在具体缺陷。
+- [x] `frontend-design` 整体审阅：已覆盖入口、元数据及全部 13 个 references，完成第一手资料核对与[审阅报告](frontend-design-review.md)。建议保留技能并分批定点维护。
+- [x] `frontend-design` 第一批定点修订：已按维护者确认落实 F1–F3 的任务阶段、清理范围和验证证据边界，记录见[第一批修订记录](frontend-design-review.md#第一批修订记录)；调用策略和全局安装未改，新版行为尚待实际使用反馈。
+- [x] `frontend-design` 第二批定点修订：已落实 F4–F6 的视觉新意边界、条件路由与选定可访问性检查，记录见[第二批修订记录](frontend-design-review.md#第二批修订记录)；保留全部参考与第一批边界，新版行为仍待实际使用反馈。
 - [ ] `precision-frontend-engineering` 定位评估：虽经常触发且有效，内容仍处于雏形阶段，职责边界模糊离散。分析独有价值、触发范围及与 `lean-code-edits`、`frontend-design` 的重叠，比较保留迭代、重构、拆分、合并或淡出等方向，不预设必须保留独立技能。
 
-先完成审阅与建议，再按结论和必要确认执行行为变更、合并、改名或移除；本轮不修改这两个技能的正文或调用策略。
+先完成审阅与建议，再按结论和必要确认执行行为变更、合并、改名或移除；当前已完成确认范围内的 `frontend-design` F1–F6 两批指令修订，新版行为反馈仍待推进；precision 定位评估尚待开展，不预设长期独立性、名称或调用策略，不更新全局安装。
 
 ## 阶段 3：引入协作与技能编写基础
 
-状态：进行中。七个首批技能及必要资源已入库适配，全部 11 个技能通过 Codex 隔离装载与原生发现检查；代表性行为试用仍待完成，详见[协作技能适配与验证记录](collaboration-checks.md)。目标里程碑：`v0.2.0`，未创建标签或发布。
+状态：进行中。七个首批技能及必要资源已入库适配，全部 11 个技能通过 Codex 隔离装载与原生发现检查；`research` 与 `writing-for-agents` 已完成首轮审阅型应用，访谈、决策记录与跨会话接续仍待试用，详见[协作技能适配与验证记录](collaboration-checks.md)。目标里程碑：`v0.2.0`，未创建标签或发布。
 
 首批引入：`grilling`、`grill-me`、`domain-modeling`、`grill-with-docs`、`handoff`、`research`、`writing-for-agents`。
 
@@ -84,6 +86,7 @@
 - [x] 适配组合技能加载、委派授权、讨论与落盘边界，以及历史 ADR 保留规则；保留已有调用策略。
 - [x] 完成全部 11 个技能的隔离发现、描述与 UI 元数据读取，以及本地引用和资源检查。
 - [ ] 在真实任务中完成一次澄清、记录决策与跨会话接续，记录实际行为与缺口。
+- [x] 在 `frontend-design` 整体审阅中实际读取并使用 `research` 与 `writing-for-agents`，形成[首轮审阅型使用反馈](frontend-design-review.md#本次技能实际使用反馈)，并进一步完成[定点编写应用](collaboration-checks.md#技能编写应用frontend-design-第一批修订)；未验证自动触发或新版技能的实施效果，不将本次使用扩大为完整行为验收。
 
 - `grill-me` 与 `grilling` 一并引入；`grill-with-docs` 还需要 `domain-modeling`。
 - 核对实际 Agent 的技能调用方式和委派能力，不照搬不可用的工具调用。

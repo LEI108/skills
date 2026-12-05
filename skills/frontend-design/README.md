@@ -29,13 +29,11 @@ It is meant for real frontend work, not just mockups: interfaces that must fit t
 
 ## Recommended Reading Order
 
-- Start with `references/design-contexts.md` to decide how bold the interface should be.
-- Read the framework guide that matches the stack: `react.md`, `vue.md`, or `vanilla-web.md`.
-- Use `project-architecture.md`, `component-and-utils.md`, `naming-conventions.md`, and `style-architecture.md` when the task involves structure or reuse.
-- Finish with `accessibility.md`, `motion-performance.md`, `performance-optimization.md`, and `review-checklist.md` before handoff.
+- Start with [SKILL.md](SKILL.md) for task classification and the main workflow.
+- Use the [reference index](references/index.md) to choose only the files relevant to the task; it is the maintained routing table rather than a full reading list.
+- For UI changes, finish with the [shared review checklist](references/review-checklist.md), reporting evidence and limitations under [Deliverables](SKILL.md#deliverables).
 
 ## Notes
 
-- This skill is meant to produce real working frontend code, not just visual concepts.
+- Match the requested stage and deliverable as described in [SKILL.md](SKILL.md#classify-the-task-first); implementation tasks produce working code, while analysis and proposals do not authorize code changes.
 - When an existing product or design system is present, preserve it unless the user explicitly asks for a redesign.
-- Load references as needed; do not pull in everything by default.

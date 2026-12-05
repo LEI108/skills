@@ -72,7 +72,7 @@ Consistency matters more than the exact scheme; pick one and keep it stable.
 
 - Use a consistent formatter and style linter when the project supports them.
 - Keep import order, file order, and declaration order predictable.
-- Treat style cleanup as part of implementation quality, not optional polish.
+- Limit style cleanup to what the requested change requires or makes unused; report unrelated inconsistencies separately.
 
 ## Final pass
 

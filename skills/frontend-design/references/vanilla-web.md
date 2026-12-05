@@ -1,7 +1,6 @@
 # Vanilla Web Guidance
 
 Navigation: [Reference index](index.md)
-Related: [Project Architecture](project-architecture.md) | [Naming Conventions](naming-conventions.md) | [Component and Utilities](component-and-utils.md) | [Style Architecture](style-architecture.md) | [Performance Optimization](performance-optimization.md) | [Accessibility Checklist](accessibility.md) | [Motion and Performance](motion-performance.md) | [Frontend Review Checklist](review-checklist.md)
 
 Use this file when building with plain HTML, CSS, and JavaScript.
 
@@ -26,13 +25,10 @@ Use this file when building with plain HTML, CSS, and JavaScript.
 ## Responsiveness and accessibility
 
 - Design mobile-first unless the task clearly centers a desktop artifact.
-- Ensure keyboard support, visible focus, reduced motion handling, and readable contrast.
 - Test long content, small screens, and no-hover environments.
 
 ## Final pass
 
-Before finishing, confirm:
-- The page still communicates clearly with CSS or JS partially unavailable.
-- Styling tokens are centralized instead of repeated.
-- Interactions degrade gracefully.
-- The DOM structure stays understandable to future maintainers.
+- Check that essential content and interactions remain usable with CSS or JavaScript partially unavailable.
+
+Use the [shared review checklist](review-checklist.md) for common UI checks and [Deliverables](../SKILL.md#deliverables) for evidence reporting.

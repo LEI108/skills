@@ -1,7 +1,6 @@
 # React Guidance
 
 Navigation: [Reference index](index.md)
-Related: [Project Architecture](project-architecture.md) | [Naming Conventions](naming-conventions.md) | [Component and Utilities](component-and-utils.md) | [Style Architecture](style-architecture.md) | [Performance Optimization](performance-optimization.md) | [Accessibility Checklist](accessibility.md) | [Motion and Performance](motion-performance.md) | [Frontend Review Checklist](review-checklist.md)
 
 Use this file only when the target project is React-based.
 
@@ -27,13 +26,8 @@ Use this file only when the target project is React-based.
 ## Styling and motion
 
 - Reuse theme tokens and utility conventions when available.
-- Support focus states, reduced motion, and responsive behavior by default.
 - Use animation sparingly and intentionally; React should not be doing work that CSS can do more cheaply.
 
 ## Final pass
 
-Before finishing, confirm:
-- The component fits the repo's existing mental model.
-- The API is easy to read from call sites.
-- The UI remains usable across small and large screens.
-- Interaction states are covered without brittle branching.
+Use the [shared review checklist](review-checklist.md) for common UI checks and [Deliverables](../SKILL.md#deliverables) for evidence reporting.

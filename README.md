@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-阶段 1 的维护约定与阶段 2 的四个技能迁移已完成，维护者已确认原有四个技能均经实战使用并有效，详见[迁移与验证记录](docs/migration-checks.md)。阶段 3 进行中：已引入七个协作与技能编写技能，全部 11 个技能通过隔离装载与原生发现检查；代表性行为试用仍待完成，详见[协作技能适配与验证记录](docs/collaboration-checks.md)。
+阶段 1 的维护约定与阶段 2 的四个技能迁移已完成，维护者已确认原有四个技能均经实战使用并有效，详见[迁移与验证记录](docs/migration-checks.md)。阶段 3 进行中：已引入七个协作与技能编写技能，全部 11 个技能通过隔离装载与原生发现检查；`research` 与 `writing-for-agents` 已完成首轮审阅型应用，其他代表性行为试用仍待完成，详见[协作技能适配与验证记录](docs/collaboration-checks.md)。
 
 当前没有已发布的版本标签、npm 包或插件。现有全局安装按维护者决定保持不变，待仓库后续建设维护完成且实际需要更新时再单独处理。仓库许可证为 MIT，第三方来源单独记录。
 
@@ -13,7 +13,7 @@
 | 分类 | 技能 | 职责 | 当前维护定位 |
 | --- | --- | --- | --- |
 | 通用工程 | [lean-code-edits](skills/lean-code-edits/SKILL.md) | 最小实现、精准修改和与风险相称的验证 | 核心主力，基本稳定定型 |
-| 前端 | [frontend-design](skills/frontend-design/SKILL.md) | 视觉设计与产品级界面实现 | 长期在用，待整体审阅维护 |
+| 前端 | [frontend-design](skills/frontend-design/SKILL.md) | 视觉设计与产品级界面实现 | 长期在用，两批定点修订完成，待新版使用反馈 |
 | 前端 | [precision-frontend-engineering](skills/precision-frontend-engineering/SKILL.md) | 既有应用中的精准变更、接口契约与复用边界 | 孵化探索，职责边界待评估 |
 | 设计还原 | [lanhu-design-build](skills/lanhu-design-build/SKILL.md) | 基于蓝湖证据的设计还原与验收 | 已完成多轮日常实战 |
 | 需求澄清 | [grilling](skills/grilling/SKILL.md) | 围绕关键决策树分轮访谈 | 首批适配，待行为试用 |
@@ -21,14 +21,14 @@
 | 领域建模 | [domain-modeling](skills/domain-modeling/SKILL.md) | 澄清领域术语，按需记录词汇表与 ADR | 首批适配，待行为试用 |
 | 需求澄清 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | 结合访谈、领域术语与决策文档 | 首批适配，待行为试用 |
 | 会话交接 | [handoff](skills/handoff/SKILL.md) | 在系统临时目录生成脱敏交接文档 | 首批适配，待行为试用 |
-| 资料调研 | [research](skills/research/SKILL.md) | 基于第一手来源形成可追溯的调研记录 | 首批适配，待行为试用 |
-| 技能维护 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 编写技能与 Agent 文档，控制上下文及认知负担 | 首批适配，待行为试用 |
+| 资料调研 | [research](skills/research/SKILL.md) | 基于第一手来源形成可追溯的调研记录 | 已有首轮审阅型使用反馈 |
+| 技能维护 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 编写技能与 Agent 文档，控制上下文及认知负担 | 已有审阅及定点编写使用反馈 |
 
 前三个技能依赖目标项目中可用的读写、运行或浏览器能力，具体检查取决于任务。`precision-frontend-engineering` 可以配合其他技能使用，不要求强制安装整组技能。
 
 `lanhu-design-build` 的配套 MCP 项目为 [LEI108/lanhu-mcp-masterjson](https://github.com/LEI108/lanhu-mcp-masterjson)。使用时需要已配置、能访问指定设计的蓝湖 MCP，且须提供该技能约定的预览、图层和属性证据能力。安装技能不等于安装或授权 MCP；工具不可用时应报告缺失，不编造设计数值或验收结论。
 
-维护定位不等同于效果验证结论；已有实战价值不代表内容无需维护。两项前端技能的后续审阅安排见[现有技能维护支线](docs/roadmap.md#现有技能维护支线)。
+维护定位不等同于效果验证结论；已有实战价值不代表内容无需维护。`frontend-design` 的[整体审阅报告](docs/frontend-design-review.md)已完成，并已按确认完成 F1–F6 两批定点修订，新版行为尚待实际使用反馈。`precision-frontend-engineering` 的定位评估仍待进行。后续安排见[现有技能维护支线](docs/roadmap.md#现有技能维护支线)。
 
 ### 协作技能的调用与依赖
 

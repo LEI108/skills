@@ -32,8 +32,8 @@ Use this file when the task includes animation, layered effects, or heavy visual
 
 ## Final pass
 
-Before finishing, confirm:
-- The interface remains smooth on ordinary hardware.
+Assess the relevant items below using the [delivery evidence requirements](../SKILL.md#deliverables).
+- Judge smoothness from actual observation or measurement; if not checked on representative hardware, report that limitation.
 - Motion improves comprehension instead of slowing it down.
 - Heavy effects are localized and justified.
 - The design still works when motion or effects are reduced.

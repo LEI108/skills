@@ -15,7 +15,7 @@ Use this file for frontend performance work beyond animation aesthetics: loading
 
 - Prefer route-level or surface-level code splitting when the app is large enough to benefit.
 - Do not add heavy dependencies for small conveniences.
-- Remove dead UI patterns, duplicate helpers, and unused assets when touching a feature.
+- Remove dead UI patterns, duplicate helpers, and unused assets only when the current change makes them unused or removal is required for the requested work. Report unrelated cleanup opportunities instead of expanding the patch.
 - Keep initial render paths lean; defer noncritical features when possible.
 
 ## Rendering and reactive work
@@ -48,8 +48,8 @@ Use this file for frontend performance work beyond animation aesthetics: loading
 
 ## Final pass
 
-Before finishing, confirm:
+Assess the relevant items below using the [delivery evidence requirements](../SKILL.md#deliverables); distinguish measured or observed results from code-based judgments and unverified areas.
 - Initial loading cost matches the importance of the surface.
 - The runtime work scales reasonably as data grows.
 - Lists, media, and dependencies are not doing avoidable work.
-- The result feels fast in the user's normal flow, not just in an ideal demo state.
+- Check the user's normal flow when possible; otherwise leave perceived runtime performance unverified.

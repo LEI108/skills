@@ -1,7 +1,6 @@
 # Vue Guidance
 
 Navigation: [Reference index](index.md)
-Related: [Project Architecture](project-architecture.md) | [Naming Conventions](naming-conventions.md) | [Component and Utilities](component-and-utils.md) | [Style Architecture](style-architecture.md) | [Performance Optimization](performance-optimization.md) | [Accessibility Checklist](accessibility.md) | [Motion and Performance](motion-performance.md) | [Frontend Review Checklist](review-checklist.md)
 
 Use this file only when the target project is Vue-based.
 
@@ -28,12 +27,9 @@ Use this file only when the target project is Vue-based.
 
 - Reuse scoped styles, utility classes, design tokens, and naming patterns that already exist in the repo.
 - Keep template structure readable; do not bury the interface in overly clever computed styling.
-- Support focus visibility, reduced motion, and responsive layout by default.
 
 ## Final pass
 
-Before finishing, confirm:
-- The component reads naturally beside neighboring Vue files.
-- Props, emits, and slots are predictable.
-- State handling is explicit rather than hidden.
-- Styling choices align with the rest of the project.
+- Check that props, emits, slots, and state ownership are explicit and predictable.
+
+Use the [shared review checklist](review-checklist.md) for common UI checks and [Deliverables](../SKILL.md#deliverables) for evidence reporting.

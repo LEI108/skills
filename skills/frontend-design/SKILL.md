@@ -5,13 +5,15 @@ description: Build or refine production-grade frontend interfaces with a strong 
 
 This skill helps another Codex produce frontend work that is both visually distinctive and ready to ship. Favor interfaces with a clear point of view, but adapt to the surrounding product instead of forcing novelty where it does not belong.
 
-Treat the user's request as a frontend implementation task, not a mood-board exercise. Build real working code that fits the product, the stack, and the audience.
+For implementation tasks, build working frontend code that fits the product, stack, and audience rather than stopping at a mood board.
 
-Use [references/index.md](references/index.md) as the primary navigation hub for loading the right reference files.
+After classifying the task, use [references/index.md](references/index.md) to select only the references whose conditions apply; do not load the full set by default.
 
 ## Classify the task first
 
-Identify the mode before designing:
+First establish the requested stage (analysis, proposal, or implementation) and deliverable (production code, prototype, or one-off artifact). Stay within the authorized stage: analysis and proposals do not authorize code changes. Match implementation depth to the requested deliverable.
+
+Then identify the design mode:
 
 - **Greenfield marketing or editorial work**: Push for stronger visual differentiation and a memorable concept.
 - **Greenfield product or application UI**: Balance character with clarity, usability, and information hierarchy.
@@ -23,9 +25,6 @@ Identify the hard constraints:
 - Framework, styling approach, component library, and runtime limits
 - Existing tokens, typography, color system, spacing scale, and motion patterns
 - Accessibility, localization, responsiveness, and performance requirements
-- Whether the request is for production code, a prototype, or a one-off artifact
-
-For task framing guidance by project type, see [references/design-contexts.md](references/design-contexts.md).
 
 ## Read the codebase before inventing
 
@@ -36,19 +35,9 @@ Inspect the relevant files before making stylistic decisions.
 - If the project already has a coherent visual language, evolve it instead of replacing it.
 - Introduce a new visual direction only when the task is greenfield or the user explicitly asks for a departure.
 
-If the request extends an existing design system or shared component surface, also read [references/design-contexts.md](references/design-contexts.md).
-
-If the task includes project scaffolding, structural refactoring, shared abstraction decisions, or broad performance work, also load:
-
-- [references/project-architecture.md](references/project-architecture.md)
-- [references/naming-conventions.md](references/naming-conventions.md)
-- [references/component-and-utils.md](references/component-and-utils.md)
-- [references/style-architecture.md](references/style-architecture.md)
-- [references/performance-optimization.md](references/performance-optimization.md)
-
 ## Choose a clear visual direction
 
-Commit to one concept instead of averaging safe choices.
+For greenfield work or an authorized redesign, commit to one concept instead of averaging safe choices. Otherwise, preserve the established visual direction.
 
 - Define the interface's purpose, audience, tone, and memorable differentiator.
 - Choose an aesthetic direction with intent: restrained minimalism, editorial drama, retro-futurism, tactile utility, playful softness, luxe refinement, brutalist rawness, and so on.
@@ -64,9 +53,9 @@ Use these heuristics:
 - **Layout and composition**: Use hierarchy, rhythm, asymmetry, overlap, density, and negative space intentionally. Break the grid only when it strengthens the concept.
 - **Backgrounds and detail**: Build atmosphere with gradients, texture, patterns, borders, depth, and lighting when appropriate. Do not default to a flat background unless restraint is the point.
 - **Motion**: Use animation to support hierarchy and delight, not to add noise. Favor a few high-impact moments over constant movement. Support `prefers-reduced-motion`.
-- **Surprise**: Include at least one context-appropriate detail that makes the work memorable without harming usability.
+- **Surprise**: For greenfield work or an authorized redesign, include a context-appropriate detail that makes the work memorable without harming usability. Other tasks, including focused fixes within an existing system, do not require a new memorable detail.
 
-Avoid generic AI UI patterns:
+When exploring a new visual direction, avoid generic AI UI patterns:
 
 - overused default font stacks and purple-on-white gradients
 - interchangeable card grids and boilerplate hero sections
@@ -85,14 +74,6 @@ Make the implementation structurally sound, not just visually polished.
 - Build a style architecture that distinguishes tokens, resets or base styles, shared utilities, component-scoped styling, and controlled overrides.
 - Prefer local clarity over speculative abstraction. Rename, move, or simplify before introducing a new layer.
 - Treat performance as a system concern: bundle weight, network cost, rendering work, asset strategy, list size, and caching matter in addition to animation cost.
-
-For engineering guidance, load as needed:
-
-- Project architecture: [references/project-architecture.md](references/project-architecture.md)
-- Naming conventions: [references/naming-conventions.md](references/naming-conventions.md)
-- Components and utilities: [references/component-and-utils.md](references/component-and-utils.md)
-- Style architecture: [references/style-architecture.md](references/style-architecture.md)
-- Performance optimization: [references/performance-optimization.md](references/performance-optimization.md)
 
 ## Implement product-grade frontend code
 
@@ -128,8 +109,6 @@ Do not let aesthetics degrade the product.
 - Keep styles organized and consistent with the project's conventions.
 - Introduce dependencies only when they materially improve the outcome.
 
-Use [references/style-architecture.md](references/style-architecture.md) for shared styling layers, tokens, resets, naming, and declaration order; use [references/motion-performance.md](references/motion-performance.md) for animation and visual-effects cost; and use [references/performance-optimization.md](references/performance-optimization.md) for broader loading, rendering, asset, and bundle strategy.
-
 ## Match the implementation to the stack
 
 Follow the project's existing frontend patterns.
@@ -139,25 +118,14 @@ Follow the project's existing frontend patterns.
 - In plain HTML, CSS, and JavaScript, prefer clean structure and progressive enhancement.
 - When a design system exists, extend it first; only create new primitives when the gap is real.
 
-Load framework-specific guidance only when relevant:
-
-- React: [references/react.md](references/react.md)
-- Vue: [references/vue.md](references/vue.md)
-- Vanilla web: [references/vanilla-web.md](references/vanilla-web.md)
-
 ## Deliverables
 
-When using this skill:
+Match deliverables to the requested stage:
 
-- Produce code that can run or be integrated directly, not just descriptive mockups.
+- Deliver the requested findings, proposal, or implementation. For implementation tasks, provide code that can run or be integrated directly.
 - State key assumptions only when they materially affect the result.
 - Mention required dependencies, assets, or setup steps only if they are truly needed.
-- Check the result against responsiveness, accessibility, performance, and project conventions before stopping.
+- Choose the smallest checks that address the changed behavior and risk; cover responsiveness, accessibility, performance, and project conventions where relevant.
+- Report the checks actually run, their results, and any unverified areas or tool limitations. Distinguish static review and lint/build from runtime checks, visual observation, backend validation, and device-performance measurements; one is not proof of the others.
 
-Run targeted reference checks as needed before finishing:
-
-- Accessibility: [references/accessibility.md](references/accessibility.md)
-- Motion and performance: [references/motion-performance.md](references/motion-performance.md)
-- Architecture, naming, abstractions, and shared styling: [references/project-architecture.md](references/project-architecture.md), [references/naming-conventions.md](references/naming-conventions.md), [references/component-and-utils.md](references/component-and-utils.md), [references/style-architecture.md](references/style-architecture.md)
-- Performance optimization: [references/performance-optimization.md](references/performance-optimization.md)
-- Final review: [references/review-checklist.md](references/review-checklist.md)
+For UI changes, use the [shared review checklist](references/review-checklist.md) for final checks within the task scope.

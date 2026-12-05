@@ -1,20 +1,19 @@
 # Frontend Review Checklist
 
 Navigation: [Reference index](index.md)
-Related: [Project Architecture](project-architecture.md) | [Naming Conventions](naming-conventions.md) | [Component and Utilities](component-and-utils.md) | [Style Architecture](style-architecture.md) | [Performance Optimization](performance-optimization.md) | [Accessibility Checklist](accessibility.md) | [Motion and Performance](motion-performance.md)
 
-Use this file as the last pass before stopping.
+Use this as the shared final checklist for UI changes. Review only items affected by the task; report evidence and limitations under [Deliverables](../SKILL.md#deliverables).
 
 ## Product fit
 
 - Does the result fit the user's product, audience, and task?
-- If the project had an existing design system, did you preserve its logic and vocabulary?
-- If the task was greenfield, did you commit to a clear visual idea instead of a generic default?
+- For an existing system without an authorized redesign, did the change preserve the established design language?
+- For greenfield work or an authorized redesign, did you commit to a clear visual idea instead of a generic default?
 
 ## UI quality
 
 - Is the hierarchy obvious at first glance?
-- Is there at least one memorable but context-appropriate detail?
+- For greenfield work or an authorized redesign, is there a memorable, usable detail? Otherwise, was visual consistency preserved without unnecessary novelty?
 - Are spacing, alignment, type scale, and visual rhythm consistent?
 
 ## State coverage
@@ -25,8 +24,7 @@ Use this file as the last pass before stopping.
 ## Responsiveness and accessibility
 
 - Does the UI work on mobile, tablet, and desktop unless the scope says otherwise?
-- Are keyboard access, focus visibility, readable contrast, and reduced motion handled?
-- Are semantics and labels clear?
+- Are the relevant [accessibility checks](accessibility.md), including any agreed standard and applicable exceptions, supported by evidence or clearly marked as unverified?
 
 ## Maintainability
 

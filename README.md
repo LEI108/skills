@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | 通用工程 | [lean-code-edits](skills/lean-code-edits/SKILL.md) | 最小实现、精准修改和与风险相称的验证 | 核心主力，基本稳定定型 |
 | 前端 | [frontend-design](skills/frontend-design/SKILL.md) | 视觉设计与产品级界面实现 | 长期在用，两批定点修订完成，待新版使用反馈 |
-| 前端 | [precision-frontend-engineering](skills/precision-frontend-engineering/SKILL.md) | 既有应用中的精准变更、接口契约与复用边界 | 孵化探索，职责边界待评估 |
+| 前端 | [precision-frontend-engineering](skills/precision-frontend-engineering/SKILL.md) | 契约预搭、mock 到真实接口的交付，以及克制实现与产品化表达 | 孵化探索，新定位修订与定向适配完成，待新版使用反馈 |
 | 设计还原 | [lanhu-design-build](skills/lanhu-design-build/SKILL.md) | 基于蓝湖证据的设计还原与验收 | 已完成多轮日常实战 |
 | 需求澄清 | [grilling](skills/grilling/SKILL.md) | 围绕关键决策树分轮访谈 | 首批适配，待行为试用 |
 | 需求澄清 | [grill-me](skills/grill-me/SKILL.md) | 启动计划与设计访谈的显式入口 | 首批适配，待行为试用 |
@@ -28,7 +28,7 @@
 
 `lanhu-design-build` 的配套 MCP 项目为 [LEI108/lanhu-mcp-masterjson](https://github.com/LEI108/lanhu-mcp-masterjson)。使用时需要已配置、能访问指定设计的蓝湖 MCP，且须提供该技能约定的预览、图层和属性证据能力。安装技能不等于安装或授权 MCP；工具不可用时应报告缺失，不编造设计数值或验收结论。
 
-维护定位不等同于效果验证结论；已有实战价值不代表内容无需维护。`frontend-design` 的[整体审阅报告](docs/frontend-design-review.md)已完成，并已按确认完成 F1–F6 两批定点修订，新版行为尚待实际使用反馈。`precision-frontend-engineering` 的定位评估仍待进行。后续安排见[现有技能维护支线](docs/roadmap.md#现有技能维护支线)。
+维护定位不等同于效果验证结论；已有实战价值不代表内容无需维护。`frontend-design` 的[整体审阅报告](docs/frontend-design-review.md)已完成，并已按确认完成 F1–F6 两批定点修订，新版行为尚待实际使用反馈。`precision-frontend-engineering` 已按补充初衷完成[新定位修订](docs/precision-frontend-engineering-review.md#新定位修订记录)：支持契约未定时的正式页面预搭建与文档到位后的收敛接入，将直接实现及表达质量提为主线；逐项清理首轮冗余要求，并定向适配上游审阅、抽象与 mock 原则。名称、独立结构及调用策略保持不变，新版行为待实际使用反馈；不把静态检查视作行为验证。后续安排见[现有技能维护支线](docs/roadmap.md#现有技能维护支线)。
 
 ### 协作技能的调用与依赖
 

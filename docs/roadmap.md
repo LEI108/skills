@@ -72,9 +72,13 @@
 - [x] `frontend-design` 整体审阅：已覆盖入口、元数据及全部 13 个 references，完成第一手资料核对与[审阅报告](frontend-design-review.md)。建议保留技能并分批定点维护。
 - [x] `frontend-design` 第一批定点修订：已按维护者确认落实 F1–F3 的任务阶段、清理范围和验证证据边界，记录见[第一批修订记录](frontend-design-review.md#第一批修订记录)；调用策略和全局安装未改，新版行为尚待实际使用反馈。
 - [x] `frontend-design` 第二批定点修订：已落实 F4–F6 的视觉新意边界、条件路由与选定可访问性检查，记录见[第二批修订记录](frontend-design-review.md#第二批修订记录)；保留全部参考与第一批边界，新版行为仍待实际使用反馈。
-- [ ] `precision-frontend-engineering` 定位评估：虽经常触发且有效，内容仍处于雏形阶段，职责边界模糊离散。分析独有价值、触发范围及与 `lean-code-edits`、`frontend-design` 的重叠，比较保留迭代、重构、拆分、合并或淡出等方向，不预设必须保留独立技能。
+- [x] `precision-frontend-engineering` 定位评估：已完整审阅 10 个文件，对照 lean、维护后的 frontend 及相关技能，比较独有价值与五种演进方向，形成[定位评估报告](precision-frontend-engineering-review.md)。维护者随后确认接口与数据集成方向，修订另列如下；长期独立性与命名不预设为已定案。
+- [x] `precision-frontend-engineering` 聚焦修订：已按确认落实 P1–P4 的入口收敛、数据所有权与 mock 边界、条件参考及统一交付模板，见[修订记录](precision-frontend-engineering-review.md#聚焦修订记录)。现有名称、独立结构、调用策略与全局安装未变，新版触发及实施效果尚待使用反馈。
 
-先完成审阅与建议，再按结论和必要确认执行行为变更、合并、改名或移除；当前已完成确认范围内的 `frontend-design` F1–F6 两批指令修订，新版行为反馈仍待推进；precision 定位评估尚待开展，不预设长期独立性、名称或调用策略，不更新全局安装。
+- [x] `precision-frontend-engineering` 创作初衷补充评估：重新区分契约待定的正式页面预搭建与真实接口接入，聚焦克制实现与表达质量，并核对上游相关技能，见[重新定性](precision-frontend-engineering-review.md#创作初衷补充后的重新定性)。本轮只更新评估，不修改技能行为。
+- [x] `precision-frontend-engineering` 新定位修订：按确认逐项取舍首轮规则，补足两阶段流程、直接实现与表达质量，清理通用长清单和模板，并定向适配上游原则，见[新修订记录](precision-frontend-engineering-review.md#新定位修订记录)。未新增技能、改名或改变调用策略，新版行为待反馈。
+
+先完成审阅与建议，再按结论和必要确认执行行为变更、合并、改名或移除；当前已完成确认范围内的 `frontend-design` F1–F6 两批指令修订，以及 precision 的首轮修订、补充评估与新定位修订。两项新版行为反馈仍待推进；precision 以[新修订记录](precision-frontend-engineering-review.md#新定位修订记录)为当前状态，不将首轮保留清单或改名倾向视为长期承诺。后续改名、长期独立性或调用策略变更仍需另行确认，不更新全局安装。
 
 ## 阶段 3：引入协作与技能编写基础
 

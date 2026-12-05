@@ -1,53 +1,27 @@
-# Comments and copyable handoffs
+# Code explanation, product copy, and developer diagnostics
 
-Use this reference when writing or reviewing code comments, or when the requested deliverable is a precise modification block rather than a direct edit.
+Use this reference for comments, feature docs, thrown messages, user-visible feedback, or a requested delivery note in an API-backed feature. These standards apply to durable artifacts and product output, not to ordinary discussion with the developer.
 
-## Comment quality gate
+## Comments and feature documentation
 
-Comments should help the next developer understand what a region is, what important code is responsible for, or why a non-obvious decision exists. Keep most comments to one or two lines and update or remove them when behavior changes.
+Explain business/technical facts, non-obvious reasons, contract sources, units, or temporary constraints and their cutover condition. Prefer clear identifiers when a comment would only narrate syntax. Update explanations made obsolete by this change.
 
-Comment these when they are not obvious from the code:
+Write text that stands alone without the chat transcript. Record a necessary temporary proposal neutrally; do not embed the assistant's thought process, personal promises, or references such as “as you just asked” in source or feature docs. Useful TODOs and decision records may remain when they identify a real pending action.
 
-- major business or interaction regions in a template;
-- state or constants with special lifetime, unit, source, reset, or coupling rules;
-- important API wrappers and business/data-adapter methods;
-- stale-response protection, state synchronization, and meaningful transformations;
-- compatibility workarounds, derived styles, browser limitations, and deliberate deviations;
-- chart options whose series order or encoding has business meaning.
+For example, a necessary temporary-data comment may say “开发数据用于验证分页；接口接入后移除。” This is an example of purpose and cutover, not a required sentence or a reason to comment every fixture.
 
-Avoid comments that merely narrate syntax, such as “loop through items” above a `map`, or vague labels such as “special handling” and “prevent errors”. Do not preserve comments that describe retired behavior as if it were still active.
+## Product messages and thrown errors
 
-## Precise modification blocks
+Follow the product's language and existing error/notification mechanism. Explain the outcome and an appropriate next step without exposing wiring, mock replacement, fallback decisions, or the developer conversation.
 
-When the user asks for copyable changes, do not replace a whole component unless the file is genuinely new or the user explicitly requests a rewrite. Identify the file and a semantic anchor rather than relying on a line number that will drift.
+Use a backend business message only when the API/product convention identifies it as suitable for display. Raw exception text, stack traces, transport details, and arbitrary backend diagnostics are not automatically user-facing copy. A failed operation must remain visibly failed; calm language must not turn it into apparent success.
 
-Use this shape:
+Keep thrown errors and API methods consistent with the project's error contract. Shared request code should not gain ad hoc toasts, broad catches, or rewritten errors merely to enforce these wording rules; adapt the message at the owner already responsible for presentation.
 
-```text
-文件：<path>
-定位锚点：<method / selector / template block / import>
-当前代码特征：<short unique description>
-操作：新增 / 局部替换 / 删除 / 重命名
+For example, a retryable load failure may use the project's equivalent of “数据加载失败，请稍后重试。” Preserve more specific actionable business messages when they are defined and appropriate.
 
-<copyable code block>
+## Developer diagnostics and delivery notes
 
-保留内容：<what must stay unchanged>
-原因：<confirmed behavior or contract>
-影响范围：<callers, route, state, or style boundary>
-验证：<smallest check and its boundary>
-```
+Keep necessary diagnostic facts in the established development/error-reporting channel, with the project's sensitive-data controls. Do not mix internal diagnostics into product notifications or add a logging framework for this task.
 
-For several edits, order blocks by dependency and split them into reviewable steps. Call out any user-owned or pre-existing code that the block intentionally does not touch.
-
-## Handoff language
-
-Separate these statements:
-
-- changed in the worktree;
-- statically checked;
-- rendered in a development server;
-- exercised with a real backend;
-- inspected in a browser at the target viewport;
-- visually accepted by a human.
-
-If a check was not run, say so. If a value is derived from design evidence or an assumption, label it instead of presenting it as source truth.
+For requested copyable patches or contract notes, identify the file and relevant behavior, and include only the assumptions, temporary values, cutover work, and verification limits the recipient needs. Use the requested response or an existing note; no fixed template or new handoff file is required.

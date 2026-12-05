@@ -1,42 +1,22 @@
-# Focused verification and runtime styles
+# Focused verification and final review
 
-Use this reference after a non-trivial edit, especially for UI, component-library overrides, asynchronous data, or navigation changes.
+Choose the smallest authorized check that can reveal a meaningful failure in the changed behavior. Use existing project checks and test facilities; no new framework or mandatory full build follows from using this skill.
 
-## Match the check to the risk
-
-Start with the least expensive check that can detect the likely failure:
-
-| Risk | Focused check |
+| Current work | Useful check |
 | --- | --- |
-| Syntax/import/route registration | parser, type/lint check, or route inspection |
-| Changed response mapping | fixture/unit-level inspection or a controlled development request |
-| Loading, empty, error, pagination, or stale response | exercise each state in the development environment |
-| Navigation/query hydration | inspect the generated URL and destination state after reload |
-| CSS override or component-library styling | inspect rendered DOM, compiled selector, winning rule, and computed style |
-| Visual layout or interaction | browser check at the relevant viewport, including the affected interaction and crop |
+| Pre-contract page development | Exercise the intended API/mock-to-state-to-view path and the relevant interaction; inspect loading, empty, or failure states only where the task makes them important |
+| Documented API integration | Check actual request fields and representative response semantics; use a real backend request where available and authorized, otherwise identify fixture/static evidence as such |
+| Mock cutover | Inspect the changed production path and affected consumers for temporary values or fallback branches; keep intentional development/test fixtures isolated |
+| Code or text simplification | Check that the same required behavior remains, necessary error handling survives, and comments/product messages/diagnostics reach the intended reader |
+| Query races or state ownership changes | Exercise the affected reset, overlap, or stale-response behavior; do not add a concurrency test matrix to an unrelated one-shot request |
 
-Do not run a full production build by habit. Run it when the user asks, build configuration changed, or a focused check cannot establish a relevant compile risk. A successful build proves compilation only.
+Verify through the operation or user-visible behavior where practical, rather than asserting private helper names or exact implementation structure. Use lint, type checks, existing tests, or browser checks according to the actual compile/runtime risk and project requirements. Style debugging and full visual acceptance belong to tasks that need them, not every API change.
 
-## Runtime selector discipline
+## Review the diff through two lenses
 
-Before adding a stronger CSS override:
+- **Request and contract:** does this implement the current requirement, with provisional assumptions distinguished from confirmed facts? Have superseded guesses been removed rather than turned into speculative compatibility?
+- **Project conventions and readability:** does it fit the existing project, with each added abstraction, mapping, fallback, and parameter serving a real purpose? Are durable explanations and product messages free of conversation residue?
 
-1. inspect the rendered element and actual class/attribute hierarchy;
-2. confirm scoped attributes, `:deep`/`::v-deep`, portal/teleport targets, pseudo-elements, and specificity;
-3. verify the compiled selector actually matches the DOM;
-4. read `getComputedStyle` for the affected geometry, typography, color, border, overflow, transform, and stacking properties;
-5. confirm which rule wins.
+These are local review questions, not a requirement to install another skill, create an issue, launch subagents, or produce two formal reports. Treat code smells as judgement aids, not instructions to mechanically extract or inline code.
 
-If the selector misses, correct the DOM ownership or selector first. Do not accumulate `!important` rules as a substitute for diagnosis.
-
-## Layout and component-library defaults
-
-Prefer normal flow, Flex, Grid, and table layout for dynamic content. Use `position: relative` and absolute positioning only for a design-backed overlay or fixed visual anchor. Treat a component library's defaults as behavior to preserve or deliberately override, not as evidence that its visual output matches the design.
-
-For scoped styles, check the framework's actual compiler behavior rather than assuming every deep-selector spelling works. Keep overrides local to the component or feature and avoid changing global defaults for a page-specific defect.
-
-## UI state and visual acceptance
-
-Check that loading is distinguishable from a successful empty result, and that errors do not leave stale rows or an unbounded spinner. Verify hover/focus/active states, scroll behavior, modal/footer ownership, and responsive overflow when they are in scope.
-
-Report visual inspection honestly: a local development render, a computed-style check, and human design acceptance are separate outcomes. Approximate screenshot measurements are estimates unless backed by the design source or a measured runtime value.
+Report actual checks and remaining gaps under [SKILL.md](../SKILL.md#report-evidence-and-remaining-gaps). Mock rendering, static checks, a real request, persistence/readback, and browser acceptance are different evidence; claim only the relevant layer actually checked.

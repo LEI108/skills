@@ -1,37 +1,37 @@
 ---
 name: precision-frontend-engineering
-description: Apply precise, evidence-led frontend engineering practices when extending or refining an existing application, with surgical changes, maintainable contracts, deliberate reuse, and focused verification.
+description: Build clear, maintainable frontend API features before and after backend contracts are available. Use for provisional data contracts and development mocks, documented API cutovers, or removing speculative request/response plumbing and conversation-like code or UI text in those flows. Not a general visual-design workflow.
 ---
 
 # Precision Frontend Engineering
 
-Use this skill for non-trivial frontend work in an existing repository: feature additions, API integration, UI refinement, component reuse, and focused maintenance. It complements higher-priority project instructions, `lean-code-edits`, visual-design skills, and framework-specific guidance; it does not replace them.
+Build production-bound pages while backend APIs evolve, then converge on the confirmed contract. Temporary data does not make the page a throwaway prototype. The goal is direct, readable implementation and text appropriate to its reader, not a new frontend architecture.
 
-## Operating principles
+## Establish the current task
 
-- Establish the requested stage before acting: analysis, proposed patch, implementation, static check, runtime check, or visual acceptance.
-- Inspect the current checkout, route/data path, relevant callers, and worktree diff before changing code. Treat restored, stashed, or uncommitted work as user-owned.
-- Make the smallest change that satisfies the confirmed requirement. Preserve existing behavior, wording, assets, styles, and public contracts unless the task explicitly changes them.
-- Prefer source-level reuse when behavior and ownership are genuinely shared. Do not extract or generalize code solely because two screens look similar.
-- Keep backend facts, frontend assumptions, development mocks, and derived presentation values distinguishable.
-- Use UTF-8 for inspection and edits; prefer bounded patches over whole-file rewrites.
-- Verify the changed boundary at the level the task requires. Never turn a lint/build result into a runtime, backend, or visual-acceptance claim.
+- Identify whether the task is pre-contract development, documented API integration, or focused cleanup of an existing API-backed feature; do not restart completed stages.
+- Inspect the affected code, available contract evidence, and current diff. Respect the requested scope, user-owned work, and authorization; analysis does not authorize implementation or live mutations.
+- Start from the project's transport, data/state owners, language, and UI conventions. Preserve intentional contracts, not speculative scaffolding that this task is meant to replace.
 
-## Workflow
+## Develop through the appropriate stage
 
-1. Confirm scope, authorization, affected routes, data ownership, and unresolved contract decisions.
-2. Inspect the repository and current diff; trace the rendering, navigation, and data paths before selecting an edit point.
-3. Build a short change map: files, anchors, preserved behavior, new behavior, and the smallest verification for each risk.
-4. Implement in local, reviewable patches. Remove only imports, state, or helpers orphaned by the same change.
-5. Check comments, selectors, response handling, loading/empty/error states, and mock boundaries while the context is fresh.
-6. Run focused checks and report their exact boundaries, including anything not verified.
+Read the relevant sections of [references/api-contracts-and-mocks.md](references/api-contracts-and-mocks.md):
 
-## Read references selectively
+- **Before backend documentation:** propose the smallest useful data shape, wire the API/call skeleton, and use isolated development mocks to exercise the real page. Distinguish the proposal from backend facts; resolve only material choices that block the affected behavior.
+- **Once the contract is available:** reconcile the proposal with the documented request and response, implement the real call, and remove superseded assumptions and temporary production-path scaffolding. Retain intentional isolated development/test fixtures.
+- **For existing code cleanup:** trace which contract or business requirement each fallback, mapping, helper, and parameter serves; simplify only the affected path without inventing new compatibility behavior.
 
-- For worktree safety, surgical edits, and change maps, read [references/change-safety-and-scope.md](references/change-safety-and-scope.md).
-- For API wrappers, response handling, contract gaps, and mocks, read [references/api-contracts-and-mocks.md](references/api-contracts-and-mocks.md).
-- For component extraction, page composition, and reuse decisions, read [references/component-reuse-and-boundaries.md](references/component-reuse-and-boundaries.md).
-- For comments and copyable handoffs, read [references/comments-and-handoff.md](references/comments-and-handoff.md).
-- For CSS/runtime selectors and proportionate checks, read [references/focused-verification.md](references/focused-verification.md).
+## Keep implementation and expression direct
 
-Read only the references relevant to the current task; do not load them as a generic checklist when the task is trivial.
+- Express current business requirements and known contract semantics. A check, mapping, formatter, constant, or payload variable earns its place through meaning, necessary complexity, reuse, or readability—not hypothetical future inputs.
+- Retain required null/error handling, boundary validation, and real compatibility needs. Resolve unsupported response shapes explicitly rather than masking them with invented values or success-shaped mocks.
+- When considering helpers, adapters, or component/state extraction, use [references/component-reuse-and-boundaries.md](references/component-reuse-and-boundaries.md). Treat abstraction heuristics as judgement calls subordinate to project conventions, not automatic refactoring commands.
+- Read [references/comments-and-handoff.md](references/comments-and-handoff.md) when writing or changing comments, feature docs, thrown messages, or user-facing feedback. Keep business/technical explanation, product copy, and developer diagnostics distinct; leave conversation history out of these artifacts.
+
+## Verify and finish
+
+Use [references/focused-verification.md](references/focused-verification.md) to check the changed behavior and review it against both the request and project conventions. Do not introduce a test framework, full audit, or new process merely to use this skill.
+
+## Report evidence and remaining gaps
+
+Return the requested result, material unresolved contract decisions, temporary data that remains and its cutover condition, checks actually run, and relevant verification limits. Use the existing task report or notes; no fixed change map or separate contract document is required. Mock rendering does not prove backend integration, and a successful request alone does not prove persistence or visual acceptance.

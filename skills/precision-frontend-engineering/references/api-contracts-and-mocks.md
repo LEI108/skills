@@ -1,62 +1,35 @@
-# API contracts and development mocks
+# API development before and after the contract
 
-Use this reference when adding or changing API methods, page data loading, uploads/downloads, or temporary data.
+Use the stage relevant to the task. Follow the project's transport client, API methods, response envelope, state owner, language, and development-data conventions; a small feature does not need a new data layer.
 
-## Keep API modules thin
+## Before backend documentation
 
-An API wrapper should own the HTTP method, endpoint, request location (`params`, `data`, or upload body), and any required transport options. Add a short comment above each non-trivial wrapper describing its business purpose and confirmed filters. Keep page state, display labels, and response shaping in the consuming module.
+Start with the page's known data and interaction needs. Propose the smallest coherent request/response shape and any types the project uses. Keep proposed names and semantics distinguishable from confirmed backend facts; do not widen every field into optional values, aliases, or unions merely because the contract is pending.
 
-Do not invent fields, response guarantees, or status mappings because a screen needs them. If a field is missing, classify the gap and either use an explicitly agreed temporary value or stop the integration pending a contract decision.
+Wire the page's API method and consumption path so development data can exercise the intended flow. Keep provisional endpoint names inside the mock/skeleton path; do not issue them as live production calls or claim a mock mutation reached the backend. A missing backend document does not block authorized page development; ask only when a material unknown changes the intended behavior and cannot reasonably remain a marked proposal.
 
-## Handle responses at the page boundary
+Keep mocks at the existing development/API boundary rather than scattering fake values across display components. Isolate them from production execution through the project's development/test entry or an equivalent development-only selection. Prefer a specific operation with a clear result shape over a universal fetch mock branching on guessed endpoints or fields. Use existing mock facilities; this does not require dependency injection, a mock framework, or a new adapter factory.
 
-Page methods should normally:
+Exercise the page behavior relevant to the task, including loading, empty, or failure cases where needed. Label provisional semantics and material gaps in existing task notes or concise comments, not a new document for every field. Page development already authorized to use mocks does not need separate approval for each fixture value.
 
-- set and clear a local loading state;
-- call the wrapper with the current query state;
-- read the repository's established response envelope;
-- update rows, totals, options, or detail state;
-- show a useful error through the existing notification convention;
-- preserve an explicit empty result as empty rather than replacing it with mock data.
+## Once the contract is available
 
-Keep response handling direct. Add a small adapter only when a transformation is shared, non-trivial, or required at more than one boundary. Avoid a universal normalizer with speculative aliases, repeated type checks, or silent fallback values.
+Compare the proposal with the authoritative endpoint, request fields and locations, response envelope, required/nullable fields, and business error semantics relevant to this feature. Adjust the proposal to the contract instead of retaining all former guesses as permanent compatibility branches.
 
-For concurrent or rapidly changing filters, protect state from stale responses with the repository's established request-version, cancellation, or equivalent pattern. Do not add elaborate cancellation machinery to a one-shot request without a demonstrated stale-response risk.
+Keep request and response code close to the established owners:
 
-## Record contract certainty
+- Construct parameters from the actual filters or inputs; make contract-required conversions explicit. A named payload is useful when it clarifies a real request, not when it only copies and renames an already clear object.
+- Read documented fields directly. Default a nullable field only where its contract and intended UI behavior justify it; a missing required field is not automatically an empty result.
+- Add mappings, formatters, or constants for real business semantics, stable shared meaning, or a clearer expression—not a speculative list of alternate field names and formats.
+- Perform required runtime validation at the established input boundary. Keep genuine compatibility requirements explicit and bounded; do not repeat broad checks at every layer.
+- Use the existing pending/error lifecycle. Preserve real zero and empty results, and distinguish malformed responses from successful emptiness. If documentation and observed responses conflict, surface the mismatch rather than silently guessing.
 
-For each integration, classify the contract:
+Where rapid query changes or overlapping requests can overwrite current state, use the project's established stale-response protection. Keep query/reset and retain-or-clear-on-error behavior with their intended owner; do not add concurrency machinery or a new policy where the task has no such risk.
 
-| Classification | Implementation rule |
-| --- | --- |
-| Documented and structurally sufficient | Integrate directly. |
-| Confirmed verbally but documentation lags | Integrate only the confirmed shape and record the documentation gap. |
-| Frontend-led proposed shape | Integrate against the explicit proposal and mark it as a pending backend contract. |
-| Missing field with an agreed temporary value | Add the smallest local temporary value and mark its removal point. |
-| Unknown or structurally incompatible response | Do not pretend it is integrated; list the required shape. |
-| Missing endpoint | Keep an explicit mock or disabled path, never a fabricated production call. |
-| Retired field or behavior | Remove its active logic once the replacement is confirmed; do not grow a permanent compatibility layer. |
+## Complete the cutover
 
-Keep this record close to the task handoff or a project contract note, not embedded as stale business history in a generic utility.
+For the changed feature, remove superseded provisional fields, mock imports, development switches, local temporary values, and fallback branches from the production data path when their cutover condition is met. Check affected consumers before removing a formerly shared contract; keep intentionally supported versions and behavior within the agreed migration scope.
 
-## Mock boundaries
+Retain deliberate development/test fixtures outside production paths. A valid empty list, zero, or real error must not trigger an undisclosed mock-success fallback. If a backend path remains unavailable, leave that integration explicitly pending without stopping unrelated confirmed work.
 
-Use a small typed mock only when the real endpoint or contract is unavailable and the user authorizes development-only behavior. The mock should:
-
-- live beside the feature or in the repository's established mock location;
-- resemble the intended response shape without hiding contract gaps;
-- be enabled by an obvious development-only switch or branch;
-- preserve loading, empty, and error states as independently testable states;
-- be removed together with its import, switch, and fallback branch after integration.
-
-Never fall back to mock data merely because the real endpoint returned an empty list or a valid zero. Never describe mock rendering as backend or persistence validation.
-
-## File transfer methods
-
-Inspect the actual contract before choosing a transport:
-
-- a file stream needs the repository's blob/response-type handling and a safe filename;
-- a returned download URL should be opened or downloaded as a URL, not decoded as a stream;
-- an upload needs the existing multipart convention, field name, and visible progress/error behavior.
-
-Keep export filenames user-readable and derive them from the business view, not internal tab keys or implementation enum names.
+The useful distinction is confirmed backend behavior versus a provisional frontend proposal—not a mandatory taxonomy or approval ceremony. Use documentation, confirmed clarification, or observed evidence as appropriate, and report material discrepancies. Actual backend requests and mutations still require the access and authorization appropriate to the task.

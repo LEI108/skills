@@ -4,16 +4,24 @@
 
 ## 当前状态
 
-阶段 1 的仓库维护约定已建立，根许可证已确认为 MIT。当前尚未迁入技能，也没有可安装的版本、npm 包或插件；下表是迁移计划，不是已发布目录。
+阶段 1 的维护约定与阶段 2 的四个技能迁移已完成。结构检查和 Codex 隔离装载验证通过，维护者已确认四个技能均经过实战使用并能发挥效果。详见[迁移与验证记录](docs/migration-checks.md)。
 
-## 技能规划
+当前没有已发布的版本标签、npm 包或插件。现有全局安装按维护者决定保持不变，待仓库后续建设维护完成且实际需要更新时再单独处理。仓库许可证为 MIT，第三方来源单独记录。
 
-| 分类 | 计划迁入的技能 | 职责 |
-| --- | --- | --- |
-| 通用工程 | `lean-code-edits` | 最小实现、精准修改和与风险相称的验证 |
-| 前端 | `frontend-design` | 视觉设计与产品级界面实现 |
-| 前端 | `precision-frontend-engineering` | 既有应用中的精准变更、接口契约与复用边界 |
-| 设计还原 | `lanhu-design-build` | 基于蓝湖证据的设计还原与验收 |
+## 技能目录
+
+| 分类 | 技能 | 职责 | 当前维护定位 |
+| --- | --- | --- | --- |
+| 通用工程 | [lean-code-edits](skills/lean-code-edits/SKILL.md) | 最小实现、精准修改和与风险相称的验证 | 核心主力，基本稳定定型 |
+| 前端 | [frontend-design](skills/frontend-design/SKILL.md) | 视觉设计与产品级界面实现 | 长期在用，待整体审阅维护 |
+| 前端 | [precision-frontend-engineering](skills/precision-frontend-engineering/SKILL.md) | 既有应用中的精准变更、接口契约与复用边界 | 孵化探索，职责边界待评估 |
+| 设计还原 | [lanhu-design-build](skills/lanhu-design-build/SKILL.md) | 基于蓝湖证据的设计还原与验收 | 已完成多轮日常实战 |
+
+前三个技能依赖目标项目中可用的读写、运行或浏览器能力，具体检查取决于任务。`precision-frontend-engineering` 可以配合其他技能使用，不要求强制安装整组技能。
+
+`lanhu-design-build` 的配套 MCP 项目为 [LEI108/lanhu-mcp-masterjson](https://github.com/LEI108/lanhu-mcp-masterjson)。使用时需要已配置、能访问指定设计的蓝湖 MCP，且须提供该技能约定的预览、图层和属性证据能力。安装技能不等于安装或授权 MCP；工具不可用时应报告缺失，不编造设计数值或验收结论。
+
+维护定位不等同于效果验证结论；已有实战价值不代表内容无需维护。两项前端技能的后续审阅安排见[现有技能维护支线](docs/roadmap.md#现有技能维护支线)。
 
 后续按需引入需求澄清、资料调研、规格整理和跨会话交接能力。收录顺序及验收条件见[路线图](docs/roadmap.md)。
 
@@ -27,35 +35,45 @@
 
 ## 仓库结构
 
-当前文件：
-
 ```text
 .
-├── README.md                  # 定位、入口和当前状态
+├── README.md                  # 定位、技能目录和当前状态
 ├── AGENTS.md                  # 维护本仓库时的 Agent 规则
 ├── LICENSE                    # MIT 许可证
+├── THIRD_PARTY_NOTICES.md      # 第三方来源与许可记录
+├── skills/
+│   ├── lean-code-edits/
+│   ├── frontend-design/
+│   ├── precision-frontend-engineering/
+│   └── lanhu-design-build/
 └── docs/
     ├── git-conventions.md     # 提交、协作和版本约定
+    ├── migration-checks.md    # 本次迁移与验证边界
     └── roadmap.md             # 范围、阶段和验收条件
 ```
 
-技能迁入后统一放在 `skills/<skill-name>/`，用 README 分类，暂不增加物理分组层级。每个技能以 `SKILL.md` 为入口，按实际需要携带 `agents/`、`references/`、`scripts/`、`assets/` 等资源，不创建空目录占位。
+技能统一放在 `skills/<skill-name>/`，用 README 分类，暂不增加物理分组层级。每个技能以 `SKILL.md` 为入口，按实际需要携带 `agents/`、`references/`、`scripts/`、`assets/` 等资源，不创建空目录占位。
 
 - `SKILL.md` 及其引用资源：供 Agent 执行技能。
 - `docs/`：供维护者和使用者理解仓库及复杂工作流。
 - `AGENTS.md`：约束本仓库维护，不是要安装的技能。
+- 每个技能携带 `LICENSE`，单独复制时保留；第三方出处以来源记录为准。
 
 ## 安装与分发
 
-当前不提供安装命令。后续先验证 Git 仓库按需安装，再支持 npm 项目依赖与技能同步；Agent 插件按实际客户端需求增加。
+目前仅完成本机 Codex CLI 0.160.1 的临时目录复制式装载与原生技能发现验证，未修改真实用户的安装目录，未验证 Git 安装器、npm 同步或插件分发。
 
-正式公布安装方式前，需要在隔离目录验证技能发现、资源完整性、升级及移除，不覆盖现有全局技能。支持哪些客户端、版本及更新方式，以实际验证记录为准。
+暂不提供未验证的远程安装命令。后续先验证 Git 仓库按需安装，再支持 npm 项目依赖与技能同步；Agent 插件按实际客户端需求增加。
+
+正式公布安装方式前，需要在隔离目录验证资源完整性、升级及移除。支持哪些客户端、版本及更新方式，以实际验证记录为准。
 
 ## 维护入口
 
 - [Agent 维护规则](AGENTS.md)
 - [Git 提交与版本约定](docs/git-conventions.md)
 - [范围与阶段路线图](docs/roadmap.md)
+- [迁移与验证记录](docs/migration-checks.md)
+- [第三方来源与许可](THIRD_PARTY_NOTICES.md)
 
 仓库文档以简体中文为主，技能名称、配置键和提交类型保留英文；迁入已有技能时不强制翻译正文。
 
@@ -63,4 +81,4 @@
 
 参考 [mattpocock/skills](https://github.com/mattpocock/skills) 的小型技能组合方式及仓库职责划分；调研快照和选型记录见[路线图](docs/roadmap.md#调研基线)。
 
-本仓库采用 [MIT 许可证](LICENSE)，版权署名为 LEI108。引入第三方内容时，将核对原始许可并补充 `THIRD_PARTY_NOTICES.md`，不把第三方技能标为个人原创。
+本仓库采用 [MIT 许可证](LICENSE)，版权署名为 LEI108。第三方内容及本地适配见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，不把第三方技能标为个人原创。

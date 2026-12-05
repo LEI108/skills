@@ -58,4 +58,18 @@
 
 七个 `agents/openai.yaml` 均逐字节保留。`grill-me`、`grill-with-docs`、`handoff` 的入口移除其他宿主使用的 `disable-model-invocation` 字段，保留其已有的 `policy.allow_implicit_invocation: false`；`handoff` 的 `argument-hint` 移除，关注点参数的正文处理保留。修改过的文本统一使用 LF 行尾并清理末尾空行，不重排其余原始资源。
 
-本次没有复制上游安装器、发布脚本、插件清单或整仓 Agent 指令。适配与验证边界见[协作技能适配与验证记录](docs/collaboration-checks.md)。
+没有复制上游安装器、发布脚本、插件清单或整仓 Agent 指令。
+
+## mattpocock/skills：阶段 4 to-spec
+
+- 原仓库：[mattpocock/skills](https://github.com/mattpocock/skills)；固定来源继续采用 [72188b29f453b07d5759c56e303e1542cb1cea92](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92)，核对日期为 2026-12-05。不更新阶段 3 七个技能的来源版本。
+- 原始路径：[skills/engineering/to-spec/SKILL.md](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/skills/engineering/to-spec/SKILL.md) 与 [agents/openai.yaml](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/skills/engineering/to-spec/agents/openai.yaml)。
+- 原许可：[上游 LICENSE](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/LICENSE)，MIT，`Copyright (c) 2026 Matt Pocock`；[本地随技能许可证](skills/to-spec/LICENSE)逐字节保留。个人适配按根 MIT 许可提供。
+
+| 本地文件 | 适配或保留内容 |
+| --- | --- |
+| [SKILL.md](skills/to-spec/SKILL.md) | 保留从会话与仓库事实整理目标、设计取舍、验证及非目标的能力；改为目标仓库本地 Markdown，支持授权落盘或仅返回草稿，复用已定决定并标明缺口。移除其他宿主的 `disable-model-invocation` 字段、强制 setup、事项跟踪与发布步骤；将一般性的路径和代码限制调整为避免逐文件实施脚本，不强制长用户故事或单一测试接缝。明确规格不授予实施或外部操作权限 |
+| [agents/openai.yaml](skills/to-spec/agents/openai.yaml) | 逐字节保留显示名称、简述及 `policy.allow_implicit_invocation: false`，不新增工具或其他技能依赖 |
+| [LICENSE](skills/to-spec/LICENSE) | 从该固定 commit 的根许可证复制，不改写上游版权通知 |
+
+该技能包含上述三个文件，不复制上游 setup、安装器、发布脚本或事项跟踪配置。

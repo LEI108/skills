@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-阶段 1 的维护约定与阶段 2 的四个技能迁移已完成。结构检查和 Codex 隔离装载验证通过，维护者已确认四个技能均经过实战使用并能发挥效果。详见[迁移与验证记录](docs/migration-checks.md)。
+阶段 1 的维护约定与阶段 2 的四个技能迁移已完成，维护者已确认原有四个技能均经实战使用并有效，详见[迁移与验证记录](docs/migration-checks.md)。阶段 3 进行中：已引入七个协作与技能编写技能，全部 11 个技能通过隔离装载与原生发现检查；代表性行为试用仍待完成，详见[协作技能适配与验证记录](docs/collaboration-checks.md)。
 
 当前没有已发布的版本标签、npm 包或插件。现有全局安装按维护者决定保持不变，待仓库后续建设维护完成且实际需要更新时再单独处理。仓库许可证为 MIT，第三方来源单独记录。
 
@@ -16,6 +16,13 @@
 | 前端 | [frontend-design](skills/frontend-design/SKILL.md) | 视觉设计与产品级界面实现 | 长期在用，待整体审阅维护 |
 | 前端 | [precision-frontend-engineering](skills/precision-frontend-engineering/SKILL.md) | 既有应用中的精准变更、接口契约与复用边界 | 孵化探索，职责边界待评估 |
 | 设计还原 | [lanhu-design-build](skills/lanhu-design-build/SKILL.md) | 基于蓝湖证据的设计还原与验收 | 已完成多轮日常实战 |
+| 需求澄清 | [grilling](skills/grilling/SKILL.md) | 围绕关键决策树分轮访谈 | 首批适配，待行为试用 |
+| 需求澄清 | [grill-me](skills/grill-me/SKILL.md) | 启动计划与设计访谈的显式入口 | 首批适配，待行为试用 |
+| 领域建模 | [domain-modeling](skills/domain-modeling/SKILL.md) | 澄清领域术语，按需记录词汇表与 ADR | 首批适配，待行为试用 |
+| 需求澄清 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | 结合访谈、领域术语与决策文档 | 首批适配，待行为试用 |
+| 会话交接 | [handoff](skills/handoff/SKILL.md) | 在系统临时目录生成脱敏交接文档 | 首批适配，待行为试用 |
+| 资料调研 | [research](skills/research/SKILL.md) | 基于第一手来源形成可追溯的调研记录 | 首批适配，待行为试用 |
+| 技能维护 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 编写技能与 Agent 文档，控制上下文及认知负担 | 首批适配，待行为试用 |
 
 前三个技能依赖目标项目中可用的读写、运行或浏览器能力，具体检查取决于任务。`precision-frontend-engineering` 可以配合其他技能使用，不要求强制安装整组技能。
 
@@ -23,7 +30,14 @@
 
 维护定位不等同于效果验证结论；已有实战价值不代表内容无需维护。两项前端技能的后续审阅安排见[现有技能维护支线](docs/roadmap.md#现有技能维护支线)。
 
-后续按需引入需求澄清、资料调研、规格整理和跨会话交接能力。收录顺序及验收条件见[路线图](docs/roadmap.md)。
+### 协作技能的调用与依赖
+
+- `grill-me`、`grill-with-docs`、`handoff` 保留上游已有的显式调用策略，可在支持的客户端中使用 `$grill-me`、`$grill-with-docs`、`$handoff`。当前只验证隔离副本的发现，未将新增技能安装到你的日常环境。
+- `grill-me` 需要同时携带 `grilling`；`grill-with-docs` 需要同时携带 `grilling` 和 `domain-modeling`（包括其格式参考文件）。读取依赖不等于安装依赖，缺失时应报告。
+- `grilling`、`domain-modeling`、`research`、`writing-for-agents` 保留上游默认的自动选择策略；是否正确触发和执行仍需行为试用，不由装载检查推断。
+- 访谈只处理影响当前范围的关键未知决策，不强制普通小任务走完整访谈。`research` 与 `grilling` 仅在明确获准且具备能力时委派，否则本地完成；技能本身不授予委派或外部操作权限。
+
+后续规格整理与分发安排，以及当前技能的收录顺序和验收条件，见[路线图](docs/roadmap.md)。
 
 ## 组织原则
 
@@ -45,10 +59,18 @@
 │   ├── lean-code-edits/
 │   ├── frontend-design/
 │   ├── precision-frontend-engineering/
-│   └── lanhu-design-build/
+│   ├── lanhu-design-build/
+│   ├── grilling/
+│   ├── grill-me/
+│   ├── domain-modeling/
+│   ├── grill-with-docs/
+│   ├── handoff/
+│   ├── research/
+│   └── writing-for-agents/
 └── docs/
     ├── git-conventions.md     # 提交、协作和版本约定
-    ├── migration-checks.md    # 本次迁移与验证边界
+    ├── migration-checks.md    # 阶段 2 的迁移与验证边界
+    ├── collaboration-checks.md # 阶段 3 的适配、依赖与验证边界
     └── roadmap.md             # 范围、阶段和验收条件
 ```
 
@@ -61,7 +83,7 @@
 
 ## 安装与分发
 
-目前仅完成本机 Codex CLI 0.160.1 的临时目录复制式装载与原生技能发现验证，未修改真实用户的安装目录，未验证 Git 安装器、npm 同步或插件分发。
+目前完成了本机 Codex CLI 0.160.1 对全部 11 个技能的临时目录复制式装载与原生技能发现验证，未修改真实用户的安装目录，未验证 Git 安装器、npm 同步或插件分发。
 
 暂不提供未验证的远程安装命令。后续先验证 Git 仓库按需安装，再支持 npm 项目依赖与技能同步；Agent 插件按实际客户端需求增加。
 
@@ -73,6 +95,7 @@
 - [Git 提交与版本约定](docs/git-conventions.md)
 - [范围与阶段路线图](docs/roadmap.md)
 - [迁移与验证记录](docs/migration-checks.md)
+- [协作技能适配与验证记录](docs/collaboration-checks.md)
 - [第三方来源与许可](THIRD_PARTY_NOTICES.md)
 
 仓库文档以简体中文为主，技能名称、配置键和提交类型保留英文；迁入已有技能时不强制翻译正文。

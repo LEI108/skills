@@ -76,9 +76,14 @@
 
 ## 阶段 3：引入协作与技能编写基础
 
-状态：未开始。目标里程碑：`v0.2.0`。
+状态：进行中。七个首批技能及必要资源已入库适配，全部 11 个技能通过 Codex 隔离装载与原生发现检查；代表性行为试用仍待完成，详见[协作技能适配与验证记录](collaboration-checks.md)。目标里程碑：`v0.2.0`，未创建标签或发布。
 
-首批评估并引入：`grilling`、`grill-me`、`domain-modeling`、`grill-with-docs`、`handoff`、`research`、`writing-for-agents`。
+首批引入：`grilling`、`grill-me`、`domain-modeling`、`grill-with-docs`、`handoff`、`research`、`writing-for-agents`。
+
+- [x] 采用调研基线的固定上游快照，逐项保留必要资源及 MIT 许可，登记来源与适配差异。
+- [x] 适配组合技能加载、委派授权、讨论与落盘边界，以及历史 ADR 保留规则；保留已有调用策略。
+- [x] 完成全部 11 个技能的隔离发现、描述与 UI 元数据读取，以及本地引用和资源检查。
+- [ ] 在真实任务中完成一次澄清、记录决策与跨会话接续，记录实际行为与缺口。
 
 - `grill-me` 与 `grilling` 一并引入；`grill-with-docs` 还需要 `domain-modeling`。
 - 核对实际 Agent 的技能调用方式和委派能力，不照搬不可用的工具调用。

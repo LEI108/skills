@@ -17,8 +17,28 @@
 
 此 commit 是本轮核对来源的固定快照，不宣称它就是最初编写本地技能时采用的精确上游版本；原本地目录没有可追溯的 Git 版本信息。
 
-## 其他现有技能与后续引入
+## 其他现有技能
 
 `frontend-design`、`precision-frontend-engineering`、`lanhu-design-build` 按维护者提供的个人实现迁入。本地文件未标记其他第三方技能来源；若后续核实存在复制或实质改编，应先补充对应来源与许可，不据此宣称已穷尽历史来源。
 
-本阶段尚未复制 `mattpocock/skills` 中的技能。该仓库当前仅是结构和选型参考；实际引入时再新增逐项记录。
+## mattpocock/skills：阶段 3 首批技能
+
+- 原仓库：[mattpocock/skills](https://github.com/mattpocock/skills)。
+- 固定来源：[72188b29f453b07d5759c56e303e1542cb1cea92](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92)。继续采用调研基线，不宣称这是最新版本。
+- 核对日期：2026-12-05；已通过原仓库 API 核对该 commit，并从干净的该版本工作树复制。
+- 原许可：[上游 LICENSE](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/LICENSE)，MIT，`Copyright (c) 2026 Matt Pocock`。
+- 共复制 17 个入口、元数据和参考文件；每个技能另携带一份未经改写的上游 LICENSE，共新增 24 个技能文件。个人适配部分按根 MIT 许可提供，不把上游内容改称个人原创。
+
+| 本地技能 | 上游原始目录 | 本地适配 |
+| --- | --- | --- |
+| [grilling](skills/grilling/SKILL.md) | `skills/productivity/grilling/` | 限定关键决策与当前范围，遵循宿主提问限制，事实查询允许本地完成，委派须获授权；澄清确认不扩展实施权限 |
+| [grill-me](skills/grill-me/SKILL.md) | `skills/productivity/grill-me/` | 用技能加载能力或相对文件读取替代固定 `Skill` 工具，声明共享依赖及缺失处理 |
+| [domain-modeling](skills/domain-modeling/SKILL.md) | `skills/engineering/domain-modeling/` | 区分讨论与授权落盘；ADR 变更遵循目标仓库约定，默认保留被替代的旧记录而非自动删除 |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | `skills/engineering/grill-with-docs/` | 以可用加载方式组合两个共享技能，明确文档编辑授权及完整依赖 |
+| [handoff](skills/handoff/SKILL.md) | `skills/productivity/handoff/` | 不假设 `Skill` 工具，补充交接状态与待授权事项、唯一临时文件及返回路径；保留引用已有产物与脱敏要求 |
+| [research](skills/research/SKILL.md) | `skills/engineering/research/` | 委派仅在获准时执行，否则本地调研；区分事实、推断与证据缺口，尊重落盘范围，禁止调研顺带安装或发布 |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | `skills/productivity/writing-for-agents/` | 保留写作正文；将 `SKILL-MECHANICS.md` 中其他宿主特定的调用论述适配为 Codex 元数据、策略及依赖读取边界 |
+
+七个 `agents/openai.yaml` 均逐字节保留。`grill-me`、`grill-with-docs`、`handoff` 的入口移除其他宿主使用的 `disable-model-invocation` 字段，保留其已有的 `policy.allow_implicit_invocation: false`；`handoff` 的 `argument-hint` 移除，关注点参数的正文处理保留。修改过的文本统一使用 LF 行尾并清理末尾空行，不重排其余原始资源。
+
+本次没有复制上游安装器、发布脚本、插件清单或整仓 Agent 指令。适配与验证边界见[协作技能适配与验证记录](docs/collaboration-checks.md)。

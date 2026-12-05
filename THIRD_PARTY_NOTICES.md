@@ -19,22 +19,22 @@
 
 ## 其他现有技能
 
-`frontend-design`、`precision-frontend-engineering`、`lanhu-design-build` 按维护者提供的个人实现迁入，迁入时本地文件未标记其他第三方技能来源；不据此宣称已穷尽历史来源。后续复制或实质改编另行登记，其中 precision 的本次定向适配见下一节。
+`frontend-design`、`frontend-api-delivery`（迁入时名为 `precision-frontend-engineering`）、`lanhu-design-build` 按维护者提供的个人实现迁入，迁入时本地文件未标记其他第三方技能来源；不据此宣称已穷尽历史来源。后续复制或实质改编另行登记，其中 `frontend-api-delivery` 的定向适配见下一节。
 
-## precision-frontend-engineering：定向适配
+## frontend-api-delivery：定向适配
 
 - 原仓库：[mattpocock/skills](https://github.com/mattpocock/skills)。
 - 固定来源：[f72828b1963140a33111a18bb3c4c64ebac305bc](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc)，沿用补充评估时读取的快照，不追随浮动分支。
 - 核对与适配日期：2026-12-05。
 - 原许可：[上游 LICENSE](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/LICENSE)，MIT，Copyright (c) 2026 Matt Pocock。
-- 原有技能与本次本地编写部分继续按 MIT 许可提供；[随技能 LICENSE](skills/precision-frontend-engineering/LICENSE) 保留 LEI108 署名，并增加 Matt Pocock 版权通知，完整 MIT 条款保留，单独复制技能时仍可携带。
+- 原有技能与本次本地编写部分继续按 MIT 许可提供；[随技能 LICENSE](skills/frontend-api-delivery/LICENSE) 保留 LEI108 署名，并增加 Matt Pocock 版权通知，完整 MIT 条款保留，单独复制技能时仍可携带。
 
 | 上游原始路径 | 本地涉及文件 | 定向适配 |
 | --- | --- | --- |
-| [skills/engineering/code-review/SKILL.md](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/code-review/SKILL.md) | [入口](skills/precision-frontend-engineering/SKILL.md)、[抽象参考](skills/precision-frontend-engineering/references/component-reuse-and-boundaries.md)、[验证参考](skills/precision-frontend-engineering/references/focused-verification.md) | 当前规格与项目约定两条审阅轴；针对推测性泛化、无实质收益转交层的判断，保留启发式而非硬性重构命令 |
+| [skills/engineering/code-review/SKILL.md](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/code-review/SKILL.md) | [入口](skills/frontend-api-delivery/SKILL.md)、[抽象参考](skills/frontend-api-delivery/references/component-reuse-and-boundaries.md)、[验证参考](skills/frontend-api-delivery/references/focused-verification.md) | 当前规格与项目约定两条审阅轴；针对推测性泛化、无实质收益转交层的判断，保留启发式而非硬性重构命令 |
 | [skills/engineering/codebase-design/SKILL.md](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/codebase-design/SKILL.md) | 抽象参考 | 将 deletion test 与小接口原则应用于 API/helper：移除包装后，必要复杂度是否回到调用方；保留项目既有边界的合理例外 |
 | [skills/engineering/tdd/SKILL.md](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/tdd/SKILL.md) | 验证参考 | 验证公开行为而非私有实现形状，不引入完整 TDD 流程 |
-| [skills/engineering/tdd/mocking.md](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/tdd/mocking.md) | [API 与 mock 参考](skills/precision-frontend-engineering/references/api-contracts-and-mocks.md) | 将边界 mock、明确操作对应明确形状用于页面预开发；不把测试替身等同于开发 mock，不强加新框架或依赖注入 |
+| [skills/engineering/tdd/mocking.md](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/tdd/mocking.md) | [API 与 mock 参考](skills/frontend-api-delivery/references/api-contracts-and-mocks.md) | 将边界 mock、明确操作对应明确形状用于页面预开发；不把测试替身等同于开发 mock，不强加新框架或依赖注入 |
 
 这些是选取后的本地改写，不是整套技能迁入；不依赖上游技能安装、事项跟踪、并行委派、自动提交或完整架构流程。两阶段交付与表达质量仍按维护者需求编写，不把整个本地技能归称上游作品。此次记录不升级下述七个首批技能的原始来源版本。
 

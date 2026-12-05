@@ -1,4 +1,4 @@
-# precision-frontend-engineering
+# frontend-api-delivery
 
 面向前后端并行开发的前端接口交付：契约未定时推进正式页面与调用骨架，契约明确后完成真实接入，并保持实现直接、可读、易维护，注释与提示面向正确的读者。
 

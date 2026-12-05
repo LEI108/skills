@@ -1,9 +1,9 @@
 ---
-name: precision-frontend-engineering
+name: frontend-api-delivery
 description: Build clear, maintainable frontend API features before and after backend contracts are available. Use for provisional data contracts and development mocks, documented API cutovers, or removing speculative request/response plumbing and conversation-like code or UI text in those flows. Not a general visual-design workflow.
 ---
 
-# Precision Frontend Engineering
+# Frontend API Delivery
 
 Build production-bound pages while backend APIs evolve, then converge on the confirmed contract. Temporary data does not make the page a throwaway prototype. The goal is direct, readable implementation and text appropriate to its reader, not a new frontend architecture.
 

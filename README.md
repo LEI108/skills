@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 通用工程 | [lean-code-edits](skills/lean-code-edits/SKILL.md) | 最小实现、精准修改和与风险相称的验证 |
 | 前端 | [frontend-design](skills/frontend-design/SKILL.md) | 视觉设计与产品级界面实现 |
-| 前端 | [precision-frontend-engineering](skills/precision-frontend-engineering/SKILL.md) | 契约预搭、mock 到真实接口的交付，以及克制实现与产品化表达 |
+| 前端 | [frontend-api-delivery](skills/frontend-api-delivery/SKILL.md) | 契约预搭、mock 到真实接口的交付，以及克制实现与产品化表达 |
 | 设计还原 | [lanhu-design-build](skills/lanhu-design-build/SKILL.md) | 基于蓝湖证据的设计还原与验收 |
 | 需求澄清 | [grilling](skills/grilling/SKILL.md) | 围绕关键决策树分轮访谈 |
 | 需求澄清 | [grill-me](skills/grill-me/SKILL.md) | 启动计划与设计访谈的显式入口 |
@@ -25,7 +25,7 @@
 | 技能维护 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 编写技能与 Agent 文档，控制上下文及认知负担 |
 | 规格整理 | [to-spec](skills/to-spec/SKILL.md) | 将已确认讨论整理为本地 Markdown 规格 |
 
-前三个技能依赖目标项目中可用的读写、运行或浏览器能力，具体检查取决于任务。`precision-frontend-engineering` 可以配合其他技能使用，不要求强制安装整组技能。
+前三个技能依赖目标项目中可用的读写、运行或浏览器能力，具体检查取决于任务。`frontend-api-delivery` 可以配合其他技能使用，不要求强制安装整组技能。
 
 `lanhu-design-build` 的配套 MCP 项目为 [LEI108/lanhu-mcp-masterjson](https://github.com/LEI108/lanhu-mcp-masterjson)。使用时需要已配置、能访问指定设计的蓝湖 MCP，且须提供该技能约定的预览、图层和属性证据能力。安装技能不等于安装或授权 MCP；工具不可用时应报告缺失，不编造设计数值或验收结论。
 
@@ -57,7 +57,7 @@
 ├── skills/
 │   ├── lean-code-edits/
 │   ├── frontend-design/
-│   ├── precision-frontend-engineering/
+│   ├── frontend-api-delivery/
 │   ├── lanhu-design-build/
 │   ├── grilling/
 │   ├── grill-me/
@@ -85,7 +85,7 @@
 ### 安装前
 
 - 准备 Git、Node.js `>=22.20.0` 及随附的 npm/npx，并能访问 GitHub 和 npm registry。Node 要求来自下述 Skills CLI `1.10.1`，不是技能正文的运行时要求。`npx` 获取的是第三方分发工具，不是本仓库的 npm 包。
-- 以下命令固定使用 Skills CLI `1.10.1` 和 Git commit `85d6668a85a05f507d7bf5f2c9f069ca0d9c70e1`，不跟随分支变化。该来源包含本页列出的 12 个技能，以下示例只装载所选技能及其必要依赖。
+- 以下命令固定使用 Skills CLI `1.10.1` 和 Git commit `85d6668a85a05f507d7bf5f2c9f069ca0d9c70e1`，不跟随分支变化。该来源包含 12 个技能，其中 `frontend-api-delivery` 仍使用旧名 `precision-frontend-engineering`；以下示例不涉及此技能，只装载所选技能及其必要依赖。
 - 先切换到要使用技能的**目标项目根目录**。示例用于所选技能尚未安装的干净目标；已有同名项目或全局技能时，先确定保留哪份，避免覆盖或重复发现。不要为试用而直接在本技能库根目录安装。
 - 命令中的两个 `--yes` 分别用于免交互获取工具与装载技能。**重复安装可能替换同名目录内的内容，包括本地修改和额外文件；省略 `--yes` 也不构成保护保证。** 更新前自行保留需要的内容，不直接对有修改的副本运行这些命令。
 

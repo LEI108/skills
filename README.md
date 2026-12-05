@@ -85,7 +85,7 @@
 ### 安装前
 
 - 准备 Git、Node.js `>=22.20.0` 及随附的 npm/npx，并能访问 GitHub 和 npm registry。Node 要求来自下述 Skills CLI `1.10.1`，不是技能正文的运行时要求。`npx` 获取的是第三方分发工具，不是本仓库的 npm 包。
-- 以下命令固定使用 Skills CLI `1.10.1` 和 Git commit `85d6668a85a05f507d7bf5f2c9f069ca0d9c70e1`，不跟随分支变化。该来源包含 12 个技能，其中 `frontend-api-delivery` 仍使用旧名 `precision-frontend-engineering`；以下示例不涉及此技能，只装载所选技能及其必要依赖。
+- 以下命令固定使用 Skills CLI `1.10.1` 和 Git commit `b7983a7ea24d4cb90c6806e8ad1da445d04c86d6`，不跟随分支变化。该来源包含本页列出的 12 个技能，以下示例只装载所选技能及其必要依赖。
 - 先切换到要使用技能的**目标项目根目录**。示例用于所选技能尚未安装的干净目标；已有同名项目或全局技能时，先确定保留哪份，避免覆盖或重复发现。不要为试用而直接在本技能库根目录安装。
 - 命令中的两个 `--yes` 分别用于免交互获取工具与装载技能。**重复安装可能替换同名目录内的内容，包括本地修改和额外文件；省略 `--yes` 也不构成保护保证。** 更新前自行保留需要的内容，不直接对有修改的副本运行这些命令。
 
@@ -94,17 +94,27 @@
 在目标项目根目录执行：
 
 ~~~powershell
-npx --yes skills@1.10.1 add LEI108/skills@85d6668a85a05f507d7bf5f2c9f069ca0d9c70e1 --skill lean-code-edits --agent codex --copy --yes
+npx --yes skills@1.10.1 add LEI108/skills@b7983a7ea24d4cb90c6806e8ad1da445d04c86d6 --skill lean-code-edits --agent codex --copy --yes
 ~~~
 
 所选技能复制到 `.agents/skills/lean-code-edits/`，携带入口、`AGENTS.md`、元数据及许可；项目根目录生成 `skills-lock.json`，记录来源与 commit。不使用 `--global`，也不安装其他技能。
+
+### 前端接口交付技能安装
+
+`frontend-api-delivery` 自包含，不需要安装其他技能：
+
+~~~powershell
+npx --yes skills@1.10.1 add LEI108/skills@b7983a7ea24d4cb90c6806e8ad1da445d04c86d6 --skill frontend-api-delivery --agent codex --copy --yes
+~~~
+
+该技能原名为 `precision-frontend-engineering`。已有旧名副本时，先确定保留哪份，避免新旧两份重复发现。
 
 ### 组合技能安装
 
 `grill-with-docs` 需要 `grilling` 和 `domain-modeling`，必须显式选择完整组合；工具不会根据技能正文自动补齐依赖：
 
 ~~~powershell
-npx --yes skills@1.10.1 add LEI108/skills@85d6668a85a05f507d7bf5f2c9f069ca0d9c70e1 --skill grill-with-docs grilling domain-modeling --agent codex --copy --yes
+npx --yes skills@1.10.1 add LEI108/skills@b7983a7ea24d4cb90c6806e8ad1da445d04c86d6 --skill grill-with-docs grilling domain-modeling --agent codex --copy --yes
 ~~~
 
 结果是 `.agents/skills/` 下的三个技能目录，包含 `domain-modeling` 的 `ADR-FORMAT.md` 和 `GLOSSARY-FORMAT.md`。其他组合的必要依赖见[调用与依赖](#协作技能的调用与依赖)，不将上述安装验证扩大到所有技能。
@@ -114,7 +124,7 @@ npx --yes skills@1.10.1 add LEI108/skills@85d6668a85a05f507d7bf5f2c9f069ca0d9c70
 `to-spec` 自包含，不需要安装其他技能或事项跟踪配置：
 
 ~~~powershell
-npx --yes skills@1.10.1 add LEI108/skills@85d6668a85a05f507d7bf5f2c9f069ca0d9c70e1 --skill to-spec --agent codex --copy --yes
+npx --yes skills@1.10.1 add LEI108/skills@b7983a7ea24d4cb90c6806e8ad1da445d04c86d6 --skill to-spec --agent codex --copy --yes
 ~~~
 
 安装后，可通过 `$to-spec` 将已确认的讨论整理为目标项目的本地 Markdown 规格；文档写入仍须处于当前任务的授权范围内。
@@ -125,7 +135,7 @@ npx --yes skills@1.10.1 add LEI108/skills@85d6668a85a05f507d7bf5f2c9f069ca0d9c70
 
 `--copy` 安装的是独立副本，不自动跟随远端更新；重复执行同一固定 commit 仍是该版本。需要新版本时，应先处理自有修改，再将来源改为明确的目标 commit，按所选技能重新装载；这属于覆盖式重装，不承诺保留、合并或恢复本地内容。跨版本更新、移除及恢复尚未验收，本页不额外提供这些操作的命令。
 
-已核对的范围为上述三个示例的安装、必要资源及 Codex CLI 0.160.1 的发现。安装与发现不等于实际任务效果；独立模型行为、其他技能的安装、跨版本更新、移除及恢复不在这组用法的验证范围内。
+已核对的范围为上述四个示例的安装、必要资源及 Codex CLI 0.160.1 的发现。安装与发现不等于实际任务效果；独立模型行为、其他技能的安装、跨版本更新、移除及恢复不在这组用法的验证范围内。
 
 ## 维护入口
 

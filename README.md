@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-当前收录 12 个技能，涵盖日常工程、前端交付、需求澄清、会话交接、调研和技能维护。技能能力与依赖见下表，安装方式见[安装与分发](#安装与分发)。
+当前收录 12 个技能，涵盖日常工程、前端交付、需求澄清、会话交接、调研和技能维护。技能能力与依赖见下表，安装方式见[安装与分发](#安装与分发)，按任务选择和请求写法见[使用示例](docs/usage-examples.md)。
 
 分发优先复用现成工具，不自研安装管理；当前提供 Windows + Codex 的项目级固定版本安装示例，尚未发布版本标签、npm 包或插件。
 
@@ -51,6 +51,7 @@
 .
 ├── README.md                  # 定位、技能目录和当前状态
 ├── AGENTS.md                  # 维护本仓库时的 Agent 规则
+├── CONTRIBUTING.md            # 反馈、贡献与最小验证
 ├── .gitignore                 # 本地开发资料的排除规则
 ├── LICENSE                    # MIT 许可证
 ├── THIRD_PARTY_NOTICES.md      # 第三方来源与许可记录
@@ -68,7 +69,8 @@
 │   ├── writing-for-agents/
 │   └── to-spec/
 └── docs/
-    └── git-conventions.md     # 提交、协作和版本约定
+    ├── git-conventions.md     # 提交、协作和版本约定
+    └── usage-examples.md      # 面向实际任务的请求示例
 ```
 
 技能统一放在 `skills/<skill-name>/`，用 README 分类，暂不增加物理分组层级。每个技能以 `SKILL.md` 为入口，按实际需要携带 `agents/`、`references/`、`scripts/`、`assets/` 等资源，不创建空目录占位。
@@ -139,6 +141,7 @@ npx --yes skills@1.10.1 add LEI108/skills@b7983a7ea24d4cb90c6806e8ad1da445d04c86
 
 ## 维护入口
 
+- [反馈与贡献指南](CONTRIBUTING.md)
 - [Agent 维护规则](AGENTS.md)
 - [Git 提交与版本约定](docs/git-conventions.md)
 - [第三方来源与许可](THIRD_PARTY_NOTICES.md)
